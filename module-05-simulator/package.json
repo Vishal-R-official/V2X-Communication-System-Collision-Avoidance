@@ -1,0 +1,27 @@
+{
+  "name": "v2x-simulator",
+  "version": "1.0.0",
+  "description": "V2X Module 05 — Simulation & Testing Harness",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "head-on": "node index.js --scenario=head-on",
+    "lane-merge": "node index.js --scenario=lane-merge",
+    "intersection": "node index.js --scenario=intersection",
+    "stress": "node index.js --scenario=head-on --speed=10"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "jsonwebtoken": "^9.0.3",
+    "mqtt": "^5.15.1",
+    "uuid": "^10.0.0",
+    "ws": "^8.20.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

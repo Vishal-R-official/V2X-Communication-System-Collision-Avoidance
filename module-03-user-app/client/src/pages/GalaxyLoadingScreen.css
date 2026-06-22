@@ -1,0 +1,277 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Galaxy Loading Screen — Interactive Pre-Splash
+   Mobile-first, desktop-compatible
+   ═══════════════════════════════════════════════════════════════════ */
+
+.galaxy-screen {
+  position: fixed;
+  inset: 0;
+  background: #040d16;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+}
+
+.particle-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ── Nebula Pulse ───────────────────────────────────────────────── */
+.nebula {
+  position: absolute;
+  width: 150vw;
+  height: 150vh;
+  background: radial-gradient(circle at center, rgba(0, 212, 255, 0.08) 0%, transparent 70%);
+  filter: blur(80px);
+  animation: nebula-pulse 15s infinite alternate ease-in-out;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes nebula-pulse {
+  from { transform: scale(1) rotate(0deg);  opacity: 0.4; }
+  to   { transform: scale(1.2) rotate(10deg); opacity: 0.7; }
+}
+
+/* ── Content Area ───────────────────────────────────────────────── */
+.galaxy-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Generous gap on mobile, tighter on desktop */
+  gap: clamp(16px, 4vh, 36px);
+  text-align: center;
+  animation: galaxy-fade-in 1.2s cubic-bezier(0.2, 0, 0.2, 1);
+  width: 100%;
+  padding: 0 clamp(16px, 6vw, 48px);
+  /* Cap so it never looks stretched on ultrawide */
+  max-width: 540px;
+}
+
+@keyframes galaxy-fade-in {
+  from { opacity: 0; transform: scale(0.95) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── Logo Container ─────────────────────────────────────────────── */
+.galaxy-logo-container {
+  position: relative;
+  /*
+    Mobile:  ~200px  (50vw on small phones → clamps to 200px min)
+    Desktop: ~220px  (clamp tops out at 220px so it stays phone-sized)
+  */
+  width:  clamp(180px, 45vw, 220px);
+  height: clamp(180px, 45vw, 220px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.galaxy-logo-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Circular clip so ring aligns cleanly with logo */
+  border-radius: 50%;
+}
+
+/* ── Real Logo Image ────────────────────────────────────────────── */
+.v2x-logo-img-fixed {
+  width:  95%;
+  height: 95%;
+  object-fit: contain;
+  /*
+    1. clip-path hides the duplicated text baked into the bottom of the image.
+    2. The filter trick removes the fake checkerboard background.
+  */
+  clip-path: circle(38% at 50% 42%);
+  filter: invert(1) contrast(1.2);
+  mix-blend-mode: screen;
+  
+  animation: logo-float 4s infinite ease-in-out;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+@keyframes logo-float {
+  0%, 100% { transform: translateY(0)    scale(1);    }
+  50%       { transform: translateY(-10px) scale(1.04); }
+}
+
+/* ── Orbit Rings ────────────────────────────────────────────────── */
+.galaxy-logo-ring {
+  position: absolute;
+  inset: -14px;
+  border: 1.5px solid rgba(0, 212, 255, 0.22);
+  border-radius: 50%;
+  animation: ring-spin 25s linear infinite;
+  /* Single bright tick on the ring */
+  background: conic-gradient(from 0deg, rgba(0,212,255,0.5) 0deg, transparent 20deg, transparent 360deg);
+}
+
+.galaxy-logo-ring--outer {
+  inset: -28px;
+  border-color: rgba(0, 212, 255, 0.1);
+  animation: ring-spin 40s linear infinite reverse;
+  background: conic-gradient(from 120deg, rgba(0,212,255,0.25) 0deg, transparent 15deg, transparent 360deg);
+}
+
+@keyframes ring-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Typography ─────────────────────────────────────────────────── */
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.galaxy-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(26px, 7vw, 42px);
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin: 0;
+  text-shadow: 0 0 25px rgba(0, 212, 255, 0.45);
+}
+
+.galaxy-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(9px, 2.5vw, 12px);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* ── Interaction Hint ───────────────────────────────────────────── */
+.double-click-hint {
+  margin-top: clamp(20px, 5vh, 44px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Mouse icon — shown on non-touch (pointer:fine) */
+.hint-icon--mouse { display: flex; }
+.hint-icon--touch { display: none;  }
+
+@media (hover: none) and (pointer: coarse) {
+  /* Touch device */
+  .hint-icon--mouse { display: none;  }
+  .hint-icon--touch { display: flex; align-items: center; justify-content: center; position: relative; width: 48px; height: 48px; }
+}
+
+.mouse-icon {
+  width: 22px;
+  height: 36px;
+  border: 2px solid rgba(255, 255, 255, 0.38);
+  border-radius: 12px;
+  position: relative;
+}
+
+.mouse-wheel {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 8px;
+  background: #00d4ff;
+  border-radius: 2px;
+  animation: mouse-scroll 1.5s infinite;
+}
+
+@keyframes mouse-scroll {
+  0%   { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, 10px); }
+}
+
+/* Touch tap rings */
+.tap-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 212, 255, 0.5);
+  animation: tap-pulse 1.6s ease-out infinite;
+}
+.tap-ring--1 { width: 28px; height: 28px; animation-delay: 0s; }
+.tap-ring--2 { width: 44px; height: 44px; animation-delay: 0.3s; }
+
+@keyframes tap-pulse {
+  0%   { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(1.4); opacity: 0;   }
+}
+
+.tap-finger {
+  position: absolute;
+  font-size: 18px;
+  color: #00d4ff;
+  filter: drop-shadow(0 0 6px #00d4ff);
+}
+
+/* Text hint — desktop/mobile variants */
+.double-click-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(9px, 2.2vw, 11px);
+  color: #00d4ff;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation: pulse-text 2s infinite;
+}
+
+.hint-desktop { display: inline; }
+.hint-mobile  { display: none;   }
+
+@media (hover: none) and (pointer: coarse) {
+  .hint-desktop { display: none;   }
+  .hint-mobile  { display: inline; }
+}
+
+@keyframes pulse-text {
+  0%, 100% { opacity: 0.4; text-shadow: none; }
+  50%       { opacity: 1;   text-shadow: 0 0 10px rgba(0, 212, 255, 0.5); }
+}
+
+/* ── Exit Animation ─────────────────────────────────────────────── */
+.galaxy-screen.leaving {
+  pointer-events: none;
+  animation: galaxy-exit 0.8s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+
+@keyframes galaxy-exit {
+  to {
+    opacity: 0;
+    transform: scale(1.2);
+    filter: blur(40px) brightness(2);
+  }
+}
+
+/* ── Desktop: tighten up nebula + ensure logo doesn't overshrink ─ */
+@media (min-width: 768px) {
+  .nebula {
+    width: 120vw;
+    height: 120vh;
+  }
+}

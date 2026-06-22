@@ -1,0 +1,71 @@
+# ═══════════════════════════════════════════
+# V2X Communication System — Root .gitignore
+# ═══════════════════════════════════════════
+
+# ── Node.js ─────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+package-lock.json
+
+# ── Environment files (NEVER commit) ────────
+.env
+.env.*
+!.env.example
+
+# ── Build output ────────────────────────────
+dist/
+build/
+module-03-user-app/public/js/bundle*.js
+module-03-user-app/public/css/bundle*.css
+
+# ── Logs ────────────────────────────────────
+logs/
+*.log
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# ── OS files ────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+
+# ── IDE / Editor ────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Coverage / Testing ──────────────────────
+coverage/
+.nyc_output/
+*.lcov
+
+# ── Vite / Build cache ──────────────────────
+.vite/
+vite.config.js.timestamp-*
+
+# ── Misc ────────────────────────────────────
+*.tgz
+.cache/
+tmp/
+temp/
+
+# ── Security & Credentials ──────────────────
+*.pem
+*.key
+*.cert
+*.p12
+*.pfx
+secrets.json
+auth.json
+credentials.json

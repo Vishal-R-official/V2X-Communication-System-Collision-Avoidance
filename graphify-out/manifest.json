@@ -1,0 +1,472 @@
+{
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\scratch_check_ports.js": {
+    "mtime": 1778873011.9042866,
+    "ast_hash": "e838faad4420331449120db24caa174a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-01-telemetry\\index.js": {
+    "mtime": 1777311993.068928,
+    "ast_hash": "b1390fed7238b107a524f2c1f2359f0b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-01-telemetry\\package.json": {
+    "mtime": 1777311650.0823388,
+    "ast_hash": "2554eab0a4371470cd9e54d6387a485c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-01-telemetry\\schemas\\schemas.json": {
+    "mtime": 1777930613.436062,
+    "ast_hash": "aedb4a01c4182bc053359efbc117ba83",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-01-telemetry\\src\\broker.js": {
+    "mtime": 1777930630.265873,
+    "ast_hash": "dc652dba3e9e78ebbb06379d3efed6fb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-01-telemetry\\src\\logger.js": {
+    "mtime": 1777311729.5972605,
+    "ast_hash": "a8d5045daeed8794fdec91be62e7497c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-01-telemetry\\src\\mock-vehicle.js": {
+    "mtime": 1777311954.7137938,
+    "ast_hash": "7e76cdc59122a00a5dee79bd681a3e46",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-01-telemetry\\src\\mqtt-client.js": {
+    "mtime": 1777311810.1208935,
+    "ast_hash": "651a94b3fbd70b8d14f1cfa02e1fe44c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-01-telemetry\\src\\telemetry.js": {
+    "mtime": 1777311767.4594357,
+    "ast_hash": "88402beff0bbdc853094f0abc4ea7f08",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-01-telemetry\\src\\vehicle-registry.js": {
+    "mtime": 1777311899.8324306,
+    "ast_hash": "dcf80d9f4e5d40e3234ba379f4591329",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-01-telemetry\\src\\ws-bridge.js": {
+    "mtime": 1777930669.3618507,
+    "ast_hash": "e698509dd95a5c828ca90e5735eb17f4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-01-telemetry\\tests\\registry.test.js": {
+    "mtime": 1777312345.4532473,
+    "ast_hash": "41c605d4291eacd563143c8c615a3b4e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-01-telemetry\\tests\\schema.test.js": {
+    "mtime": 1777312029.7621064,
+    "ast_hash": "e9d058e975e56228446859637b6aecf0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-01-telemetry\\tests\\telemetry.test.js": {
+    "mtime": 1777312291.7709222,
+    "ast_hash": "2d8cd479a93b6f7582594105006773c8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-02-risk-engine\\index.js": {
+    "mtime": 1777314783.6111023,
+    "ast_hash": "05b9374307986b9d14626c509b5c490a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-02-risk-engine\\package.json": {
+    "mtime": 1777315051.4060373,
+    "ast_hash": "bcbba890d8493152cd979bde8a56de42",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-02-risk-engine\\src\\alert-manager.js": {
+    "mtime": 1778617516.2586913,
+    "ast_hash": "a9d23f914a6b0d82986b4b00b88d496b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-02-risk-engine\\src\\collision-predictor.js": {
+    "mtime": 1778408181.425084,
+    "ast_hash": "65c0446df4ca04937461f0016a9ffaf5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-02-risk-engine\\src\\logger.js": {
+    "mtime": 1777314256.9742544,
+    "ast_hash": "80b256d2cf4ed202ed3fccc9e6b48dfe",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-02-risk-engine\\src\\risk-engine.js": {
+    "mtime": 1777314688.8221326,
+    "ast_hash": "c5e1bfe57b4af6ef228a58ea9dcced8e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-02-risk-engine\\src\\vehicle-state-cache.js": {
+    "mtime": 1778407659.989277,
+    "ast_hash": "10d8310bf76357a83f42b6e51012039d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-02-risk-engine\\tests\\unit\\collision-predictor.test.js": {
+    "mtime": 1777315010.0513625,
+    "ast_hash": "71aed8cfd10238ba515c81efc2b4ade3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\package.json": {
+    "mtime": 1778175226.178901,
+    "ast_hash": "989d956f08f440f873c8d93a4bdbb84a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\server.js": {
+    "mtime": 1778177518.141631,
+    "ast_hash": "1d4b39edacbeeeb343af8927fc73fa30",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\package.json": {
+    "mtime": 1778184237.551355,
+    "ast_hash": "0aaabbfef5cb5f7f63aa437fdf7579ce",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\vite.config.js": {
+    "mtime": 1778173340.654126,
+    "ast_hash": "1d813bc7c8dff668e86f014debb97bcc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\App.jsx": {
+    "mtime": 1778872457.6942537,
+    "ast_hash": "e3da1384e234b07d8a3a183c17ac4e27",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\main.jsx": {
+    "mtime": 1778185663.0706499,
+    "ast_hash": "8a36d23e0def009482a4941439124020",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\components\\AlertCard.jsx": {
+    "mtime": 1778618505.924279,
+    "ast_hash": "6123a1db8793fcf516bf2403531b79a9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\components\\AlertModal.jsx": {
+    "mtime": 1778618368.8411093,
+    "ast_hash": "f4f88844c090bf44130ac7d4471e8090",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\components\\AlertOverlay.jsx": {
+    "mtime": 1778174174.799678,
+    "ast_hash": "0c425cb6df1ae4e488f89ab2d03dfc2d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\components\\BottomNav.jsx": {
+    "mtime": 1778872466.5620036,
+    "ast_hash": "91f528dd92c1f3a1d29f3153f9180c25",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\components\\ConnectivityBanner.jsx": {
+    "mtime": 1778609683.1117456,
+    "ast_hash": "e0ed3e5a835eaf2ce84aa725fc42698b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\components\\LiveMap.jsx": {
+    "mtime": 1778873522.357542,
+    "ast_hash": "e3b17c0d20521a2082949439039d5d73",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\components\\RadarDisplay.jsx": {
+    "mtime": 1778174172.7808576,
+    "ast_hash": "dc43aaddc746d277925fc9f69f7dd4b4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\components\\SimulationPanel.jsx": {
+    "mtime": 1778407042.357788,
+    "ast_hash": "a9ee0b8105df44b6f80a0cd6128c0897",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\components\\SpeedGauge.jsx": {
+    "mtime": 1778872485.9284654,
+    "ast_hash": "e836a458d32bc32d96aa2f197be263a9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\components\\StatusBar.jsx": {
+    "mtime": 1778184487.4957962,
+    "ast_hash": "a78faafb4e697f91c9b2d640b7839865",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\components\\StatusPill.jsx": {
+    "mtime": 1778174167.5302656,
+    "ast_hash": "63c7f4fab56229cbce9e701df6c51223",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\components\\WarningBanner.jsx": {
+    "mtime": 1778617542.106891,
+    "ast_hash": "b4b6314ebb640e7e1058b6d67f791a0a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\context\\AppContext.jsx": {
+    "mtime": 1778618044.1421275,
+    "ast_hash": "9c5a7463da23a50a98889e89711dffba",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\hooks\\useBatteryStatus.js": {
+    "mtime": 1778522044.2863452,
+    "ast_hash": "6438288e5db113bd63af3932c4b770fb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\hooks\\useGeolocation.js": {
+    "mtime": 1778522183.5431507,
+    "ast_hash": "f35fee87a49e49bbbca3792ca27bafb9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\pages\\AlertHistoryPage.jsx": {
+    "mtime": 1778408732.6289456,
+    "ast_hash": "e774ad107e3d3481663a15d31b992de3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\pages\\DrivingLogsPage.jsx": {
+    "mtime": 1778185458.43926,
+    "ast_hash": "ac93cf90596dc2db39787a83da3b8547",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\pages\\GalaxyLoadingScreen.jsx": {
+    "mtime": 1778777063.4019036,
+    "ast_hash": "550756aa984db890140b85233a7c30c1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\pages\\HUDPage.jsx": {
+    "mtime": 1778873511.923592,
+    "ast_hash": "52a70364b2cc916f9b7486405a324f6e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\pages\\ProfilePage.jsx": {
+    "mtime": 1778191041.8628616,
+    "ast_hash": "f6ab67b1a82c627ae42dd6214b1ad6d6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\pages\\SettingsPage.jsx": {
+    "mtime": 1778618246.0533726,
+    "ast_hash": "1257eaca1bc4ccd1d984d6b375ad6b51",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\pages\\SplashScreen.jsx": {
+    "mtime": 1778522393.4910533,
+    "ast_hash": "1b618b38387aa4c899509a922cc1746e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\utils\\formatters.js": {
+    "mtime": 1778184395.3348367,
+    "ast_hash": "7a8da19035f7bfdf7b0f0c33ad3eeedd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\src\\utils\\security.js": {
+    "mtime": 1778184397.4229834,
+    "ast_hash": "c9a88c7a02352aaee2e5448ff1077b82",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\public\\assets\\index-DTcsmgQ4.js": {
+    "mtime": 1778263746.176095,
+    "ast_hash": "655f755a22f975282376ddf5087799c5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\src\\logger.js": {
+    "mtime": 1777319103.5729783,
+    "ast_hash": "2d29f6f351abb9385cb78933600cc885",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\src\\mqtt-bridge.js": {
+    "mtime": 1777930641.5292077,
+    "ast_hash": "cdc790bfc978c19655d7fde5677f6ec2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\src\\vehicle-api.js": {
+    "mtime": 1778407034.9190917,
+    "ast_hash": "d885f47137d28a2d5f6f9744a5fec6fb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\src\\ws-gateway.js": {
+    "mtime": 1778609699.3094249,
+    "ast_hash": "d69a73f13b27b25f6565b2e068620717",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-04-dashboard\\package.json": {
+    "mtime": 1777316763.0490913,
+    "ast_hash": "cb7d698a484dbd2e52ecec355324ac92",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-04-dashboard\\server.js": {
+    "mtime": 1777316827.1441061,
+    "ast_hash": "cb52932608b9fc59e5cf2f2e17e7e063",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-04-dashboard\\public\\js\\api-client.js": {
+    "mtime": 1777317126.6939576,
+    "ast_hash": "37f093c976f1755957e7f607c034c85e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-04-dashboard\\public\\js\\app.js": {
+    "mtime": 1777317312.8218207,
+    "ast_hash": "7e917aced201a8c4009f3185b98b1ec2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-04-dashboard\\public\\js\\charts.js": {
+    "mtime": 1777317233.0648584,
+    "ast_hash": "81b981398cea316ee3bc9b5f000fa619",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-04-dashboard\\public\\js\\map-renderer.js": {
+    "mtime": 1777317198.7418604,
+    "ast_hash": "d49437b3c282b7c4adf35fd7a2776cd0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-04-dashboard\\public\\js\\ws-client.js": {
+    "mtime": 1777317110.3807337,
+    "ast_hash": "872b7fccd02eb1ff0d30a767f99eac23",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-05-simulator\\index.js": {
+    "mtime": 1778407666.261396,
+    "ast_hash": "fa4c089dd23c7ef77566161696e10738",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-05-simulator\\package.json": {
+    "mtime": 1777316000.9045196,
+    "ast_hash": "c5e3add157416a7ab086f6db7dab385a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-05-simulator\\src\\logger.js": {
+    "mtime": 1777314059.1365259,
+    "ast_hash": "80b256d2cf4ed202ed3fccc9e6b48dfe",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-05-simulator\\src\\scenario-runner.js": {
+    "mtime": 1778268688.4955986,
+    "ast_hash": "b5dced48a0e755f09c19989df0368773",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-05-simulator\\src\\simulator-client.js": {
+    "mtime": 1777314082.3747685,
+    "ast_hash": "86abe0fed95ffb9b9a6876c2bc8317c2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-05-simulator\\src\\scenarios\\ambulance-emergency.js": {
+    "mtime": 1778407027.9110286,
+    "ast_hash": "a1d34c133734038d281a560c91da893c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-05-simulator\\src\\scenarios\\ambulance.js": {
+    "mtime": 1778268690.650548,
+    "ast_hash": "6f2d350511baa112a643b717a2b47779",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-05-simulator\\src\\scenarios\\head-on.js": {
+    "mtime": 1777314157.1472988,
+    "ast_hash": "b208784cf9c12f867200b55d8bb39aef",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-05-simulator\\src\\scenarios\\intersection.js": {
+    "mtime": 1778268645.7976313,
+    "ast_hash": "ca10ef44f3f5d66f742b4ed407c25305",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-05-simulator\\src\\scenarios\\lane-merge.js": {
+    "mtime": 1778407019.3089533,
+    "ast_hash": "f69df506db4cd1b093f64cca6d26c1fa",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\shared\\kinematics.js": {
+    "mtime": 1777314005.476956,
+    "ast_hash": "1fb8887d6be16156937a5a89401f672f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\deep-research-report.md": {
+    "mtime": 1777310037.520041,
+    "ast_hash": "129c5b602a67a7b1b394ffa6c0df2ffe",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\PRD-00-INDEX.md": {
+    "mtime": 1778521025.1551414,
+    "ast_hash": "a8885756e77324b1967f4ea694bbce57",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\PRD-01-adaptive-telemetry-battery.md": {
+    "mtime": 1778521110.2483964,
+    "ast_hash": "6fe9148aa18a7a48379481acffeb5fda",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\PRD-02-offline-fallback.md": {
+    "mtime": 1778523445.7261508,
+    "ast_hash": "d0bd7bf7a44819014461793aca700563",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\PRD-03-alert-system.md": {
+    "mtime": 1778616816.083008,
+    "ast_hash": "b731eb4ebb4f38f9fa87c4b04d5d9aa3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\PRD-04-map-ui-visualization.md": {
+    "mtime": 1778616818.2773418,
+    "ast_hash": "a08925b9c11d40f210eeb3e3513b996d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\PRD-05-crash-detection-sos.md": {
+    "mtime": 1778697608.6215446,
+    "ast_hash": "9a198277e7ef85f588337ee58b2f8639",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\PRD-06-risk-engine.md": {
+    "mtime": 1778697610.7312014,
+    "ast_hash": "4a412c57d2ed88c839948e48dbf53182",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\README.md": {
+    "mtime": 1777320198.9605236,
+    "ast_hash": "432550e1f228e6877d44197547803bd0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\SETUP.md": {
+    "mtime": 1778188634.7892468,
+    "ast_hash": "040c17d9a6f85992c75c8fff17485075",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\V2X_GUARDIAN_PRD.md": {
+    "mtime": 1777932192.807129,
+    "ast_hash": "db2f28a686048763e14b3b625be39ce4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\.agents\\rules\\graphify.md": {
+    "mtime": 1778511267.003446,
+    "ast_hash": "56d322bc02e948acf8a5abc7fd5d20ff",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\.agents\\workflows\\graphify.md": {
+    "mtime": 1778511267.009164,
+    "ast_hash": "84de69efd46ab0b8430393bd4188f8f2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\README.md": {
+    "mtime": 1777319986.6512122,
+    "ast_hash": "dd759a0d922d0976781ee4678e0f04bd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\index.html": {
+    "mtime": 1778185687.0434818,
+    "ast_hash": "77ce69ffb74d8e4de1ce20c114c630c1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\public\\index.html": {
+    "mtime": 1778263746.1740873,
+    "ast_hash": "1a58c7a58e6142446f26082d5def4bf2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-04-dashboard\\README.md": {
+    "mtime": 1777317932.5486913,
+    "ast_hash": "b3aae7390eb8282d06108ab48587804d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-04-dashboard\\public\\index.html": {
+    "mtime": 1777316894.6483479,
+    "ast_hash": "67c2c7819ebe4d3833adf53926bc968c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\visha\\OneDrive\\Desktop\\project\\V2X Communication System\\module-03-user-app\\client\\public\\assets\\logo.png.jpg": {
+    "mtime": 1778519471.054472,
+    "ast_hash": "7bf76b2baa01d66445b508600d6302a8",
+    "semantic_hash": ""
+  }
+}

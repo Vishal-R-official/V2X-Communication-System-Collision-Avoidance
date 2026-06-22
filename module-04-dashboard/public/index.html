@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V2X — Real-Time Operational Dashboard</title>
+  <meta name="description" content="V2X Communication System Module 04 — Real-time vehicle telemetry, collision alerts, and risk analytics dashboard." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet.js for map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Dashboard styles -->
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+
+<body>
+  <!-- ─── Top Navigation Bar ───────────────────────────────────────────── -->
+  <header class="topbar">
+    <div class="topbar__brand">
+      <div class="topbar__logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10"/>
+          <path d="M2 12h4M18 12h4M12 2v4M12 18v4"/>
+          <circle cx="12" cy="12" r="7" stroke-dasharray="3 2"/>
+        </svg>
+      </div>
+      <div class="topbar__title">
+        <span class="topbar__module">MODULE 04</span>
+        <span class="topbar__name">V2X Operational Dashboard</span>
+      </div>
+    </div>
+
+    <div class="topbar__status-bar">
+      <!-- WS Connection -->
+      <div class="status-pill" id="ws-status-pill">
+        <span class="status-pill__dot"></span>
+        <span class="status-pill__label" id="ws-status-label">Connecting…</span>
+      </div>
+
+      <!-- Risk Engine -->
+      <div class="status-pill" id="api-status-pill">
+        <span class="status-pill__dot"></span>
+        <span class="status-pill__label" id="api-status-label">Risk Engine</span>
+      </div>
+
+      <!-- Message rate -->
+      <div class="stat-badge">
+        <span class="stat-badge__val" id="msg-rate">0</span>
+        <span class="stat-badge__unit">msg/s</span>
+      </div>
+
+      <!-- Active vehicles -->
+      <div class="stat-badge">
+        <span class="stat-badge__val" id="active-vehicles">0</span>
+        <span class="stat-badge__unit">vehicles</span>
+      </div>
+
+      <!-- Clock -->
+      <div class="topbar__clock" id="clock">00:00:00</div>
+    </div>
+  </header>
+
+  <!-- ─── Alert Banner (Critical alerts render here) ───────────────────── -->
+  <div class="alert-banner" id="alert-banner" aria-live="assertive" role="alert" hidden>
+    <div class="alert-banner__icon">⚠</div>
+    <div class="alert-banner__body">
+      <strong id="alert-banner-type">COLLISION WARNING</strong>
+      <span id="alert-banner-details">Alert details</span>
+    </div>
+    <button class="alert-banner__close" id="alert-banner-close" aria-label="Dismiss">✕</button>
+  </div>
+
+  <!-- ─── Main Layout ──────────────────────────────────────────────────── -->
+  <main class="layout">
+
+    <!-- ══ LEFT SIDEBAR — Fleet & Telemetry ══════════════════════════════ -->
+    <aside class="sidebar sidebar--left">
+
+      <!-- Fleet Overview -->
+      <section class="panel" id="panel-fleet">
+        <header class="panel__header">
+          <h2 class="panel__title">
+            <svg class="panel__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="3" width="15" height="13" rx="2"/>
+              <path d="M16 8h4l3 3v5h-7V8z"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/>
+              <circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+            Fleet Monitor
+          </h2>
+          <span class="panel__badge" id="fleet-count">0</span>
+        </header>
+
+        <div class="panel__body" id="fleet-list">
+          <div class="empty-state">
+            <div class="empty-state__icon">📡</div>
+            <p>Waiting for vehicles…</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Telemetry Stream -->
+      <section class="panel panel--grow" id="panel-telemetry">
+        <header class="panel__header">
+          <h2 class="panel__title">
+            <svg class="panel__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+            Live Telemetry
+          </h2>
+          <button class="icon-btn" id="telemetry-pause-btn" title="Pause stream">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+            </svg>
+          </button>
+        </header>
+        <div class="panel__body telemetry-stream" id="telemetry-stream">
+          <div class="empty-state">
+            <div class="empty-state__icon">🔁</div>
+            <p>No data yet…</p>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ══ CENTER — Map ══════════════════════════════════════════════════ -->
+    <section class="map-container" id="map-container">
+      <div id="map"></div>
+
+      <!-- Map toolbar -->
+      <div class="map-toolbar">
+        <button class="map-btn" id="map-center-btn" title="Re-center map">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+          </svg>
+        </button>
+        <button class="map-btn" id="map-trails-btn" title="Toggle vehicle trails">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/>
+          </svg>
+        </button>
+        <button class="map-btn" id="map-alert-zones-btn" title="Toggle alert zones">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Map overlay stats -->
+      <div class="map-overlay">
+        <div class="map-overlay__item">
+          <span class="map-overlay__label">Pairs Evaluated</span>
+          <span class="map-overlay__val" id="pairs-evaluated">—</span>
+        </div>
+        <div class="map-overlay__item">
+          <span class="map-overlay__label">Alerts Issued</span>
+          <span class="map-overlay__val" id="alerts-issued">—</span>
+        </div>
+        <div class="map-overlay__item">
+          <span class="map-overlay__label">Uptime</span>
+          <span class="map-overlay__val" id="engine-uptime">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ RIGHT SIDEBAR — Alerts & Analytics ═══════════════════════════ -->
+    <aside class="sidebar sidebar--right">
+
+      <!-- Alert Feed -->
+      <section class="panel panel--alerts" id="panel-alerts">
+        <header class="panel__header">
+          <h2 class="panel__title">
+            <svg class="panel__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            Alert Feed
+          </h2>
+          <div class="panel__actions">
+            <button class="icon-btn" id="alerts-clear-btn" title="Clear alerts">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/>
+              </svg>
+            </button>
+            <span class="panel__badge panel__badge--danger" id="alert-count">0</span>
+          </div>
+        </header>
+        <div class="panel__body alert-feed" id="alert-feed">
+          <div class="empty-state">
+            <div class="empty-state__icon">✅</div>
+            <p>No alerts — all clear</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Risk Analytics -->
+      <section class="panel" id="panel-analytics">
+        <header class="panel__header">
+          <h2 class="panel__title">
+            <svg class="panel__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/>
+              <line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/>
+            </svg>
+            Risk Analytics
+          </h2>
+          <span class="panel__hint" id="analytics-update-ts">—</span>
+        </header>
+        <div class="panel__body">
+
+          <!-- Severity breakdown -->
+          <div class="analytics-grid">
+            <div class="kpi-card kpi-card--critical" id="kpi-critical">
+              <span class="kpi-card__val">0</span>
+              <span class="kpi-card__label">Critical</span>
+            </div>
+            <div class="kpi-card kpi-card--high" id="kpi-high">
+              <span class="kpi-card__val">0</span>
+              <span class="kpi-card__label">High</span>
+            </div>
+            <div class="kpi-card kpi-card--medium" id="kpi-medium">
+              <span class="kpi-card__val">0</span>
+              <span class="kpi-card__label">Medium</span>
+            </div>
+            <div class="kpi-card kpi-card--low" id="kpi-low">
+              <span class="kpi-card__val">0</span>
+              <span class="kpi-card__label">Low</span>
+            </div>
+          </div>
+
+          <!-- Alert type bar chart (canvas) -->
+          <div class="chart-wrap">
+            <div class="chart-wrap__label">Alert Type Distribution</div>
+            <canvas id="chart-alert-types" height="90"></canvas>
+          </div>
+
+          <!-- Risk score sparkline -->
+          <div class="chart-wrap">
+            <div class="chart-wrap__label">Risk Score History</div>
+            <canvas id="chart-risk-sparkline" height="60"></canvas>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Incident Log -->
+      <section class="panel panel--grow" id="panel-incidents">
+        <header class="panel__header">
+          <h2 class="panel__title">
+            <svg class="panel__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+            Incident Log
+          </h2>
+          <span class="panel__badge" id="incident-count">0</span>
+        </header>
+        <div class="panel__body incident-log" id="incident-log">
+          <div class="empty-state">
+            <div class="empty-state__icon">📋</div>
+            <p>No incidents recorded</p>
+          </div>
+        </div>
+      </section>
+
+    </aside>
+  </main>
+
+  <!-- ─── Footer status bar ───────────────────────────────────────────── -->
+  <footer class="statusbar">
+    <span id="statusbar-left">V2X System — Module 04 Dashboard v1.0</span>
+    <span id="statusbar-center" class="statusbar__center">
+      WS: <code id="sb-ws-url">—</code>  ·  API: <code id="sb-api-url">—</code>
+    </span>
+    <span id="statusbar-right">
+      Telemetry rx: <strong id="sb-total-rx">0</strong>  ·
+      Alerts rx: <strong id="sb-total-alerts">0</strong>
+    </span>
+  </footer>
+
+  <!-- ─── Scripts ─────────────────────────────────────────────────────── -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "v2x-telemetry-core",
+  "version": "1.0.0",
+  "description": "V2X Module 01 — Telemetry Core & MQTT Engine with WebSocket Bridge",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "jest --runInBand --forceExit",
+    "test:watch": "jest --watch"
+  },
+  "dependencies": {
+    "aedes": "^0.51.2",
+    "aedes-persistence-redis": "^9.0.0",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "dotenv": "^16.4.5",
+    "jsonwebtoken": "^9.0.2",
+    "mqtt": "^5.7.3",
+    "net": "^1.0.2",
+    "uuid": "^10.0.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.9"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
